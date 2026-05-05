@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desert Star Landscaping | Phoenix, AZ</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #1a2e1a; background: #fff; }
+  a { color: inherit; text-decoration: none; }
+
+  /* NAV */
+  nav { background: #1d3d28; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 66px; position: sticky; top: 0; z-index: 100; }
+  .nav-brand { font-size: 17px; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
+  .nav-brand span { color: #8ab87a; }
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a { color: rgba(255,255,255,0.7); font-size: 14px; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: #fff; }
+  .nav-phone { background: #8ab87a; color: #1d3d28 !important; font-weight: 700 !important; padding: 9px 16px; border-radius: 4px; font-size: 14px !important; }
+  .nav-phone:hover { background: #76a665 !important; }
+
+  /* HERO */
+  .hero { height: 90vh; background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=80') center/cover no-repeat; position: relative; display: flex; align-items: flex-end; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,30,10,0.9) 0%, rgba(10,30,10,0.3) 60%, transparent 100%); }
+  .hero-content { position: relative; z-index: 1; padding: 0 64px 72px; max-width: 680px; }
+  .hero-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #8ab87a; margin-bottom: 16px; }
+  .hero h1 { font-size: 54px; font-weight: 800; line-height: 1.1; color: #fff; margin-bottom: 18px; }
+  .hero p { font-size: 17px; color: rgba(255,255,255,0.8); line-height: 1.65; margin-bottom: 32px; }
+  .btn { display: inline-block; background: #8ab87a; color: #1d3d28; font-weight: 700; font-size: 15px; padding: 13px 26px; border-radius: 4px; transition: background 0.2s; }
+  .btn:hover { background: #76a665; }
+  .btn-outline { background: transparent; border: 2px solid rgba(255,255,255,0.5); color: #fff; margin-left: 12px; padding: 11px 26px; border-radius: 4px; font-weight: 600; font-size: 15px; display: inline-block; }
+
+  /* SECTION */
+  section { padding: 80px 64px; }
+  .section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #8ab87a; margin-bottom: 12px; }
+  h2 { font-size: 36px; font-weight: 800; color: #1a2e1a; margin-bottom: 16px; }
+  .lead { font-size: 17px; color: #5a7a5a; line-height: 1.7; max-width: 580px; }
+
+  /* SERVICES GRID */
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+  .service-card { background: #f2f8ef; border-radius: 10px; padding: 28px; border-top: 3px solid #8ab87a; }
+  .service-icon { font-size: 28px; margin-bottom: 14px; }
+  .service-card h3 { font-size: 16px; font-weight: 700; color: #1a2e1a; margin-bottom: 8px; }
+  .service-card p { font-size: 14px; color: #5a7a5a; line-height: 1.6; }
+
+  /* DARK BAND */
+  .dark-band { background: #1d3d28; color: #fff; }
+  .dark-band .section-label { color: #8ab87a; }
+  .dark-band h2 { color: #fff; }
+  .dark-band .lead { color: rgba(255,255,255,0.7); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px; }
+  .stat { text-align: center; padding: 24px; background: rgba(255,255,255,0.07); border-radius: 8px; }
+  .stat-num { font-size: 40px; font-weight: 800; color: #8ab87a; }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+  /* PHOTO + TEXT */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .split img { width: 100%; height: 400px; object-fit: cover; border-radius: 10px; }
+  .split p { font-size: 16px; color: #5a7a5a; line-height: 1.75; margin-bottom: 16px; }
+  .split p:last-child { margin-bottom: 0; }
+
+  /* PROCESS */
+  .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 48px; }
+  .step { text-align: center; padding: 28px 20px; }
+  .step-num { width: 44px; height: 44px; background: #8ab87a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; color: #1d3d28; margin: 0 auto 16px; }
+  .step h3 { font-size: 15px; font-weight: 700; color: #1a2e1a; margin-bottom: 6px; }
+  .step p { font-size: 13px; color: #5a7a5a; line-height: 1.5; }
+
+  /* CTA */
+  .cta-band { background: #8ab87a; padding: 64px; text-align: center; }
+  .cta-band h2 { font-size: 36px; font-weight: 800; color: #1d3d28; margin-bottom: 8px; }
+  .cta-band p { font-size: 16px; color: #2a5a2a; margin-bottom: 28px; }
+  .btn-dark { background: #1d3d28; color: #fff; display: inline-block; padding: 14px 32px; border-radius: 4px; font-weight: 700; font-size: 16px; }
+
+  footer { background: #0f2018; color: #7aaa7a; padding: 48px 64px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; }
+  .footer-brand { font-size: 17px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+  .footer-brand span { color: #8ab87a; }
+  footer h4 { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #3a6a3a; margin-bottom: 12px; }
+  footer p, footer li { font-size: 14px; line-height: 1.8; list-style: none; }
+  footer a { color: #7aaa7a; } footer a:hover { color: #fff; }
+  .footer-copy { background: #0f2018; border-top: 1px solid #1d3d28; text-align: center; padding: 16px 64px; font-size: 13px; color: #3a6a3a; }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; } .nav-links { gap: 16px; }
+    .hero { height: 80vh; }
+    .hero-content { padding: 0 24px 48px; }
+    .hero h1 { font-size: 34px; }
+    section { padding: 60px 24px; }
+    .services-grid, .stats, .process-steps { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .split { grid-template-columns: 1fr; gap: 32px; }
+    .cta-band { padding: 48px 24px; }
+    footer { grid-template-columns: 1fr; padding: 40px 24px; }
+    .footer-copy { padding: 16px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">Desert <span>Star</span> Landscaping</div>
+  <div class="nav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="tel:6025550389" class="nav-phone">(602) 555-0389</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Phoenix, AZ · Licensed &amp; Insured</div>
+    <h1>Your yard,<br>handled.</h1>
+    <p>Lawn care, desert landscaping, and irrigation — done right, on schedule. Serving Phoenix homeowners since 2013.</p>
+    <a href="services.html" class="btn">Our Services</a>
+    <a href="tel:6025550389" class="btn-outline">Get a Quote</a>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">What We Do</div>
+  <h2>Everything your yard needs.</h2>
+  <p class="lead">We handle residential lawn care, desert landscaping, and irrigation work across Phoenix. One crew, consistent results, no-hassle scheduling.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">✂️</div>
+      <h3>Lawn Mowing &amp; Edging</h3>
+      <p>Weekly or bi-weekly service. Mow, edge, blow — done and gone.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌵</div>
+      <h3>Desert Landscaping</h3>
+      <p>Native plants, gravel, rock placement, decorative boulders. Looks great, uses less water.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💧</div>
+      <h3>Irrigation</h3>
+      <p>New drip system installs, repairs, and seasonal adjustments. We fix what others miss.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌲</div>
+      <h3>Tree &amp; Shrub Trimming</h3>
+      <p>Shaped right, not just hacked back. We know desert trees and how they grow.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧹</div>
+      <h3>Seasonal Cleanup</h3>
+      <p>Post-monsoon debris, dead plant removal, gravel raking, rock reset.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🪨</div>
+      <h3>Gravel &amp; Rock Install</h3>
+      <p>Decomposed granite, crushed stone, weed barrier. Clean and low-maintenance.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dark-band">
+  <div class="section-label">By the Numbers</div>
+  <h2>Over a decade of Phoenix yards.</h2>
+  <p class="lead">We've built a reputation on showing up, doing the work, and leaving the property cleaner than we found it.</p>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">12+</div><div class="stat-label">Years serving Phoenix</div></div>
+    <div class="stat"><div class="stat-num">400+</div><div class="stat-label">Properties maintained</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Licensed &amp; insured</div></div>
+    <div class="stat"><div class="stat-num">5★</div><div class="stat-label">Average customer rating</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">How We Work</div>
+  <h2>No runaround. No guesswork.</h2>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Call for a Quote</h3>
+      <p>Tell us the property and what you need. We'll give you a number — usually same day.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>We Confirm the Date</h3>
+      <p>No vague windows. You'll know the day and approximate time before we show up.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>We Do the Work</h3>
+      <p>On time, on scope. We don't upsell you on services you didn't ask for.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h3>You're Done</h3>
+      <p>We invoice after the job. Pay by card or check. That's it.</p>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <h2>Get a free quote today.</h2>
+  <p>Mon – Sat, 7am to 5pm · 1920 W McDowell Rd, Phoenix, AZ 85015</p>
+  <a href="tel:6025550389" class="btn-dark">(602) 555-0389</a>
+</div>
+
+<footer>
+  <div>
+    <div class="footer-brand">Desert <span>Star</span> Landscaping</div>
+    <p>Licensed &amp; insured. Serving Phoenix since 2013.</p>
+  </div>
+  <div>
+    <h4>Office</h4>
+    <p>1920 W McDowell Rd<br>Phoenix, AZ 85015</p>
+    <p style="margin-top:8px;">Mon – Sat · 7am – 5pm</p>
+  </div>
+  <div>
+    <h4>Contact</h4>
+    <p><a href="tel:6025550389">(602) 555-0389</a></p>
+    <ul style="margin-top:12px;">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-copy">© 2026 Desert Star Landscaping · Phoenix, AZ</div>
+
+</body>
+</html>
